@@ -78,7 +78,7 @@ const cfg=()=>{try{return JSON.parse(localStorage.rt02||'{}')}catch(e){return{}}
 mcp={callTool:async(_,tool,args)=>{const c=cfg();if(!c.url)throw new Error('Isi URL dan PIN di Pengaturan.');const j=await(await fetch(c.url,{method:'POST',body:JSON.stringify({pin:c.pin,tool,args})})).json();if(j.error)throw new Error(j.error);return{payload:j.data}}};
 $('url').value=cfg().url||'';$('pin').value=cfg().pin||'';
 $('setSave').onclick=async()=>{localStorage.rt02=JSON.stringify({url:$('url').value.trim(),pin:$('pin').value});if(await load()){say('Tersambung ke arsip.');$('set').open=false}};
-if(cfg().url)load();else $('set').open=true;
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 const links=v=>String(v||'').split(/\s+/).filter(u=>u.startsWith('https://'));
 let cur=null,kind='',pics=[],stream=null,pending=null,gps=null,working=false;
