@@ -1,0 +1,41 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sekretariat RT 02 RW 11</title>
+<meta name="theme-color" content="#17324d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<header class="bg-ink text-white border-b-4 border-stamp"><div class="mx-auto max-w-5xl px-4 py-4"><h1 class="text-xl font-extrabold">Sekretariat RT 02 RW 11</h1><p class="text-sm text-slate-300">Kelurahan Meteseh, Kecamatan Tembalang, Kota Semarang</p>
+<details id="set" class="mt-2 text-sm"><summary class="cursor-pointer">Pengaturan</summary><div class="max-w-md text-slate-900"><input id="url" placeholder="URL Web App Apps Script (…/exec)" class="mt-2"><input id="pin" type="password" placeholder="PIN" class="mt-2"><button id="setSave" class="alt mt-2 !bg-white">Simpan dan sambungkan</button></div></details></div></header>
+<main>
+<nav><button id="tabBuat">Buat undangan</button><button id="tabRekap" class="alt">Rekap</button></nav>
+<div id="msg" role="status"></div>
+<div id="buat" class="grid gap-8 md:grid-cols-2 md:items-start">
+<section>
+<label for="no">Nomor undangan</label><input id="no">
+<label for="tgl">Hari dan tanggal</label><input id="tgl" type="date">
+<label for="jam">Waktu (WIB)</label><input id="jam" type="time" value="19:30">
+<label for="tmp">Tempat</label><input id="tmp" placeholder="Rumah Bapak [Nama] [Blok]">
+<label for="a1">Agenda (1 sampai 3)</label><input id="a1" placeholder="Agenda 1 (wajib)">
+<input id="a2" placeholder="Agenda 2" class="mt-2"><input id="a3" placeholder="Agenda 3" class="mt-2">
+<label for="cat">Catatan (opsional)</label><textarea id="cat" rows="3"></textarea>
+</section>
+<section>
+<label for="out">Teks WhatsApp (boleh diedit langsung)</label><textarea id="out"></textarea>
+<div class="row"><button id="copy">Salin teks</button><a id="wa" class="btn alt" target="_blank" rel="noopener">Buka WhatsApp</a><button id="redo" class="alt">Susun ulang dari isian</button></div>
+<label for="ss">Bukti screenshot kirim (boleh disusulkan lewat Rekap)</label><input id="ss" type="file" accept="image/*">
+<div class="row"><button id="save">Simpan ke arsip</button></div>
+</section></div>
+<section id="rekap" hidden>
+<div class="row"><select id="th" class="!w-auto"></select><button id="reload" class="alt">Muat ulang</button><button id="tsv" class="alt">Salin untuk Excel</button><a class="btn alt" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1rgxh_vodBcppeHsznACGkVdGBVkhj_qQLBSL-3UuqJo/edit">Buka Spreadsheet</a><a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1x1J8GYCLUbHfkQ2xGxVqWXMlrFwQ7mEu">Buka folder Drive</a></div>
+<p id="sum"></p><div id="panel" hidden>
+<h2 id="pt"></h2>
+<div id="pfile"><input id="doc" type="file"><div class="row"><button id="docUp">Unggah</button></div></div>
+<div id="pfoto">
+<label class="chk"><input id="mark" type="checkbox" checked> Tempel tanda waktu dan lokasi</label>
+<label for="lok">Keterangan lokasi</label><input id="lok">
+<label for="koor">Koordinat manual (hanya untuk foto kamera bila GPS tidak terbaca)</label><input id="koor" placeholder="-7.000000, 110.000000">
+<div class="row"><button id="camBtn">Ambil foto</button><label class="btn alt">Pilih dari galeri<input id="gal" type="file" accept="image/*" multiple hidden></label></div>
+
+<div id="thumbs" class="row"></div><div class="row"><button id="fotoUp">Unggah foto</button></div></div>
+<p id="pmsg" role="status"></p><button id="close" class="alt">Tutup</button></div>
+<div id="tb"></div>
+</section></main>
+<div id="cam" hidden><div id="vf"><video id="vid" playsinline muted autoplay></video><div id="live"></div></div><img id="shot" alt="Pratinjau foto" hidden><div class="row"><button id="snap">Jepret</button><button id="flip">Ganti kamera</button><button id="retake" hidden>Foto ulang</button><button id="use" hidden>Pakai foto</button><button id="camX">Batal</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script><script src="app.js"></script></body></html>
