@@ -15,7 +15,7 @@ function card(r){
   const tgl=r[2]?new Date(r[2]+'T12:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
   d.append(E('small','',r[1]),E('h2','',tgl),E('p','meta',[r[3]&&r[3]+' WIB',r[4]].filter(Boolean).join(' · ')),E('p','',r[5]||''));
   const edit=E('div');
-  [['ss','Screenshot',links(r[7])],['not','Notulen',links(r[9])],['foto','Foto',foto]].forEach(([k,t,u])=>{
+  [['ss','Screenshot',links(r[7])],['not','Notulen',links(r[9])],['foto','Foto',foto],['absen','Daftar hadir',links(r[11])]].forEach(([k,t,u])=>{
     const ok=k==='foto'?u.length>1:u.length;
     docs.append(btn(k==='foto'?`Foto ${u.length}/2${ok?' ✓':''}`:ok?t+' ✓':'+ '+t,()=>u.length?preview(t+' '+r[1],u):openPanel(k,r),ok?'':'miss'));
     if(u.length)edit.append(btn((k==='foto'?'Tambah ':'Ganti ')+t.toLowerCase(),()=>openPanel(k,r),'edit'));

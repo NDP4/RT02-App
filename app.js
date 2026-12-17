@@ -40,7 +40,7 @@ async function copy(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){co
 $('copy').onclick=()=>copy($('out').value,'Teks disalin. Simpan ke arsip; screenshot bisa disusulkan.');
 async function load(){
 if(!mcp){say('Arsip belum tersambung. Teks tetap bisa dibuat dan disalin; periksa nomornya secara manual.');return false}
-try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET,range:'A:K'});rows=(r.payload.values||[]).slice(1);if(!noEdited)$('no').value=nextNo();render();table();return true}
+try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET,range:'A:L'});rows=(r.payload.values||[]).slice(1);if(!noEdited)$('no').value=nextNo();render();table();return true}
 catch(e){say('Arsip gagal dibaca: '+why(e));return false}}
 function table(){
 const yr=r=>(r[1]||'').split('/').pop(),ys=[...new Set([String(new Date().getFullYear()),...rows.map(yr)])].sort().reverse(),cur=$('th').value||ys[0];
@@ -84,14 +84,14 @@ const links=v=>String(v||'').split(/\s+/).filter(u=>u.startsWith('https://'));
 let cur=null,kind='',pics=[],stream=null,pending=null,gps=null,working=false;
 const note=t=>$('pmsg').textContent=t;
 function openPanel(k,r){if(working)return;kind=k;cur=r;pics=[];$('panel').hidden=false;$('pfoto').hidden=k!=='foto';$('pfile').hidden=k==='foto';
-$('pt').textContent={ss:'Screenshot',not:'Notulen',foto:'Foto dokumentasi'}[k]+' undangan '+r[1];$('doc').value='';$('doc').accept=k==='ss'?'image/*':'.pdf,.doc,.docx,image/*';$('lok').value=r[4]||'';note('');thumbs();$('panel').scrollIntoView()}
+$('pt').textContent={ss:'Screenshot',not:'Notulen',foto:'Foto dokumentasi',absen:'Daftar hadir'}[k]+' undangan '+r[1];$('doc').value='';$('doc').accept=k==='ss'?'image/*':k==='absen'?'.pdf,image/*':'.pdf,.doc,.docx,image/*';$('lok').value=r[4]||'';note('');thumbs();$('panel').scrollIntoView()}
 $('close').onclick=()=>{if(!working){$('panel').hidden=true;pics=[]}};
 const up=async(title,type,data)=>(await mcp.callTool('Google Drive','create_file',{title,parentId:FOLDER,contentMimeType:type,base64Content:data,disableConversionToGoogleType:true})).payload.viewUrl;
 async function setCell(no,col,val){if(!await load())throw new Error('Arsip tidak terbaca.');const i=rows.findIndex(r=>r[1]===no);if(i<0)throw new Error('Nomor tidak ditemukan.');
 const v=col==='K'?[...links(rows[i][10]),...val].join('\n'):val;await mcp.callTool('Google Sheets','update_values',{spreadsheetId:SHEET,range:col+(i+2),values:[[v]]});await load()}
 async function run(fn){if(working)return;if(!mcp)return note('Google Drive/Sheets belum tersambung.');working=true;note('Mengunggah, jangan tutup halaman…');try{await fn();note('Tersimpan di arsip.')}catch(e){note('Gagal: '+why(e)+' Silakan coba lagi.')}working=false}
-$('docUp').onclick=()=>{const f=$('doc').files[0];if(!f)return note('Pilih file dulu.');if(f.size>5e6&&kind==='not')return note('File lebih dari 5 MB. Kecilkan dulu.');const no=cur[1],k=kind;
-run(async()=>{const img=f.type.startsWith('image/'),ext=img?'jpg':f.name.split('.').pop();const u=await up(`${k==='ss'?'Bukti':'Notulen'} ${no.replace(/\//g,'-')}.${ext}`,img?'image/jpeg':f.type||'application/octet-stream',img?await jpeg(f):await b64(f));await setCell(no,k==='ss'?'H':'J',u);$('doc').value=''})};
+$('docUp').onclick=()=>{const f=$('doc').files[0];if(!f)return note('Pilih file dulu.');if(f.size>5e6&&kind!=='ss')return note('File lebih dari 5 MB. Kecilkan dulu.');const no=cur[1],k=kind;
+run(async()=>{const img=f.type.startsWith('image/'),ext=img?'jpg':f.name.split('.').pop();const u=await up(`${{ss:'Bukti',not:'Notulen',absen:'Daftar hadir'}[k]} ${no.replace(/\//g,'-')}.${ext}`,img?'image/jpeg':f.type||'application/octet-stream',img?await jpeg(f):await b64(f));await setCell(no,{ss:'H',not:'J',absen:'L'}[k],u);$('doc').value=''})};
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 function canvasOf(src,w,h){const s=Math.min(1,2560/Math.max(w,h)),c=document.createElement('canvas');c.width=w*s;c.height=h*s;c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
 function stamp(p){const c=canvasOf(p.base,p.base.width,p.base.height);if(!$('mark').checked)return c;const x=c.getContext('2d'),z=Math.round(Math.max(c.width,c.height)/50);
